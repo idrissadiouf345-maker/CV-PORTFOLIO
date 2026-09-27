@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ── Variables de couleurs ── */
+:root {
+  --bg: #0F1420;
+  --panel: #161C2C;
+  --panel-2: #1D2438;
+  --text: #EDEFF5;
+  --muted: #8B93A7;
+  --accent: #E0A458;
+  --accent-2: #3FA796;
+  --border: #2A3247;
+}
+
+/* ── Reset de base ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Conteneur principal ── */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 48px;
+  padding-bottom: 64px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ── Navigation ── */
+.top-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.top-nav a {
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.top-nav a:hover {
+  color: var(--text);
+}
+
+/* ── Hero (en-tête) ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 80px;
+}
+
+.hero .role {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 520px;
+}
+
+.hero .links {
+  display: flex;
+  gap: 22px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.hero .links a {
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.hero .links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Sections ── */
+section {
+  margin-bottom: 72px;
+  scroll-margin-top: 32px;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* ── Parcours ── */
+.about p {
+  color: var(--muted);
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.timeline {
+  border-left: 2px solid var(--border);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+
+.timeline-item .when {
+  color: var(--accent-2);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.timeline-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 550px;
+}
+
+/* ── Projets ── */
+.project-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  padding-bottom: 28px;
+  display: grid;
+  gap: 10px;
+}
+
+.project:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.project .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.project .link-group {
+  display: flex;
+  gap: 16px;
+}
+
+.project .link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.project .link:hover {
+  text-decoration: underline;
+}
+
+.project p.desc {
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 15px;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  list-style: none;
+}
+
+.stack span {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 4px;
+}
+
+/* Bloc "à venir" */
+.project-note {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  padding-top: 25px;
+}
+
+/* ── Compétences ── */
+.skill-group {
+  margin-bottom: 22px;
+}
+
+.skill-group .label {
+  color: var(--accent-2);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.skill-tags span {
+  font-size: 14px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  padding-left: 13px;
+  padding-right: 13px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+
+.skill-tags span.progress {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* ── Contact ── */
+.contact p {
+  color: var(--muted);
+  margin-bottom: 22px;
+  max-width: 500px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.contact-row a {
+  text-decoration: none;
+  font-size: 15px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  padding-left: 19px;
+  padding-right: 19px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.2s, background 0.2s;
+  display: inline-block;
+}
+
+.contact-row a:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+/* ── Pied de page ── */
+footer {
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive mobile ── */
+@media (max-width: 600px) {
+  .wrap {
+    padding-top: 32px;
+    padding-bottom: 48px;
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .top-nav {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
